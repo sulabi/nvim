@@ -29,7 +29,10 @@ end
 ---@param value any
 ---@return boolean success
 function Manager.add(self, id, value)
-	if value == nil or self:contains(id) then
+	assert(type(id) == "string", "id expects a string")
+	assert(type(value) ~= "nil", "value is nil")
+
+	if self:contains(id) then
 		return false
 	end
 
@@ -42,14 +45,17 @@ end
 ---@param id string
 ---return boolean contains
 function Manager.contains(self, id)
+	assert(type(id) == "string", "id expects a string")
+
 	return self._entries[id] ~= nil
 end
 
 --- Gets the entry by id
 ---@param id string
-
 ---@return any|nil value
 function Manager.get(self, id)
+	assert(type(id) == "string", "id expects a string")
+
 	return self._entries[id]
 end
 
@@ -58,7 +64,10 @@ end
 ---@param value any
 ---@return boolean updated
 function Manager.update(self, id, value)
-	if value == nil or not self:contains(id) then
+	assert(type(id) == "string", "id expects a string")
+	assert(type(value) ~= "nil", "value is nil")
+
+	if not self:contains(id) then
 		return false
 	end
 
@@ -71,6 +80,8 @@ end
 ---@param id string
 ---@return boolean removed
 function Manager.remove(self, id)
+	assert(type(id) == "string", "id expects a string")
+
 	if not self:contains(id) then
 		return false
 	end
@@ -143,6 +154,8 @@ end
 ---@param predicate fun(id: string, value: any): boolean
 ---@return table<string, any>
 function Manager.filter(self, predicate)
+	assert(type(predicate) == "function", "predicate must be a function")
+
 	local filtered = {}
 
 	for id, value in pairs(self._entries) do
@@ -159,6 +172,8 @@ end
 ---@return any|nil value
 ---@return string|nil id
 function Manager.find(self, predicate)
+	assert(type(predicate) == "function", "predicate must be a function")
+
 	for id, value in pairs(self._entries) do
 		if predicate(id, value) == true then
 			return value, id
