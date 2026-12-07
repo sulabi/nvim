@@ -9,7 +9,7 @@ assert(observable:count() == 0)
 local received = nil
 
 local unsubscribe = observable:subscribe(function(value)
-    received = value
+	received = value
 end)
 
 assert(observable:count() == 1)
@@ -41,7 +41,7 @@ assert(observable:count() == 0)
 local calls = 0
 
 local callback = function()
-    calls = calls + 1
+	calls = calls + 1
 end
 
 local first = observable:subscribe(callback)
@@ -81,9 +81,9 @@ observable:clear()
 local late_calls = 0
 
 observable:subscribe(function()
-    observable:subscribe(function()
-        late_calls = late_calls + 1
-    end)
+	observable:subscribe(function()
+		late_calls = late_calls + 1
+	end)
 end)
 
 observable:emit()

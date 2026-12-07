@@ -32,7 +32,6 @@ assert(not test_manager:remove("unknown"))
 test_manager:clear()
 assert(next(test_manager:entries()) == nil)
 
-
 -- query methods
 local query = Manager.new("query")
 
@@ -50,7 +49,7 @@ assert(#query:keys() == 3)
 
 -- filter
 local filtered = query:filter(function(id, value)
-    return value >= 20
+	return value >= 20
 end)
 
 assert(filtered.a == nil)
@@ -59,7 +58,7 @@ assert(filtered.c == 30)
 
 -- find
 local value, id = query:find(function(id, value)
-    return value == 20
+	return value == 20
 end)
 
 assert(value == 20)
@@ -67,7 +66,7 @@ assert(id == "b")
 
 -- no matching entry
 assert(query:find(function()
-    return false
+	return false
 end) == nil)
 
 -- queries must not remove entries

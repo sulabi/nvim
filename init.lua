@@ -7,6 +7,7 @@ vim.opt.relativenumber = true
 
 vim.opt.clipboard = "unnamedplus"
 vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.smartindent = true
 vim.opt.autoindent = true
@@ -18,7 +19,7 @@ local lsp_config = require("config.lsp")
 local lsp = LspManager.new()
 
 for name, config in pairs(lsp_config) do
-    lsp:add(name, config)
+	lsp:add(name, config)
 end
 
 LspLoader.apply(lsp)

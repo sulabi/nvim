@@ -4,7 +4,7 @@ local manager = Manager.new("test")
 local events = {}
 
 local unsubscribe = manager:subscribe(function(event)
-    events[#events + 1] = event
+	events[#events + 1] = event
 end)
 
 -- add
@@ -69,7 +69,7 @@ local other = Manager.new("other")
 local calls = 0
 
 manager:subscribe(function()
-    calls = calls + 1
+	calls = calls + 1
 end)
 
 other:add("wrap", true)
@@ -79,9 +79,9 @@ assert(calls == 0)
 -- state consistency
 
 manager:subscribe(function(event)
-    if event.action == "update" then
-        assert(manager:get(event.id) == event.new_value)
-    end
+	if event.action == "update" then
+		assert(manager:get(event.id) == event.new_value)
+	end
 end)
 
 manager:update("number", false)

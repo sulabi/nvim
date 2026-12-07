@@ -6,13 +6,12 @@
 ---field old_value? any
 ---field new_value? any
 
-
 local Observable = require("core.observable")
 
 ---@class Manager
 ---@field private _name string
 ---@field private _entries table
----@field private _observable Observable 
+---@field private _observable Observable
 local Manager = {}
 Manager.__index = Manager
 
@@ -45,7 +44,7 @@ function Manager.add(self, id, value)
 	self:_notify({
 		action = "add",
 		id = id,
-		new_value = value
+		new_value = value,
 	})
 
 	return true
@@ -89,7 +88,7 @@ function Manager.update(self, id, value)
 		action = "update",
 		id = id,
 		old_value = old_value,
-		new_value = value
+		new_value = value,
 	})
 
 	return true
@@ -112,12 +111,11 @@ function Manager.remove(self, id)
 	self:_notify({
 		action = "remove",
 		id = id,
-		old_value = old_value
+		old_value = old_value,
 	})
 
 	return true
 end
-
 
 --- Clears all the entries
 ---@return boolean cleared
@@ -131,7 +129,7 @@ function Manager.clear(self)
 
 	self:_notify({
 		action = "clear",
-		old_value = old_entries
+		old_value = old_entries,
 	})
 
 	return true
@@ -148,7 +146,6 @@ function Manager.entries(self)
 	return entries
 end
 
-
 --- query methods
 
 --- Returns the managers name
@@ -156,7 +153,6 @@ end
 function Manager.get_name(self)
 	return self._name
 end
-
 
 --- Returns all entry keys
 ---@return string[] keys
@@ -228,7 +224,6 @@ end
 function Manager.subscribe(self, callback)
 	return self._observable:subscribe(callback)
 end
-
 
 --- Notifies subscribers of a state change
 ---@private
