@@ -54,7 +54,7 @@ end
 ---@return integer count
 function Observable.count(self)
 	local count = 0
-	
+
 	for _ in pairs(self._listeners) do
 		count = count + 1
 	end

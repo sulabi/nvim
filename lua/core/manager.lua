@@ -18,7 +18,7 @@ Manager.__index = Manager
 
 function Manager.new(name)
 	local self = setmetatable({}, Manager)
-	
+
 	self._name = name
 	self._entries = {}
 	self._observable = Observable.new()
@@ -123,7 +123,7 @@ end
 ---@return boolean cleared
 function Manager.clear(self)
 	if self:is_empty() then
-		return
+		return true
 	end
 
 	local old_entries = self._entries
