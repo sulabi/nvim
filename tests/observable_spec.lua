@@ -1,4 +1,4 @@
-local Observable = require("observable")
+local Observable = require("core.observable")
 
 local observable = Observable.new()
 
@@ -93,5 +93,3 @@ assert(late_calls == 0)
 observable:emit()
 
 assert(late_calls == 1)
-
-print("All Observable tests passed!")

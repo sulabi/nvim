@@ -7,7 +7,7 @@
 ---field new_value? any
 
 
-local Observable = require("observable")
+local Observable = require("core.observable")
 
 ---@class Manager
 ---@field private _name string

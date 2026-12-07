@@ -1,4 +1,4 @@
-local Manager = require("manager")
+local Manager = require("core.manager")
 
 local test_manager = Manager.new("test")
 
@@ -78,5 +78,3 @@ query:clear()
 
 assert(query:is_empty())
 assert(query:count() == 0)
-
-print("all tests passed")

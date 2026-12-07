@@ -1,4 +1,4 @@
-local Manager = require("manager")
+local Manager = require("core.manager")
 
 local manager = Manager.new("test")
 local events = {}
@@ -85,5 +85,3 @@ manager:subscribe(function(event)
 end)
 
 manager:update("number", false)
-
-print("All manager integration tests passed!")
