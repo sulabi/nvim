@@ -1,3 +1,5 @@
-return {
-	lua_ls = require("config.lsp.lua_ls"),
-}
+local Modules = require("utils.modules")
+
+local servers = Modules.load_dir()
+
+return servers
