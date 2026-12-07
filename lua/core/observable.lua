@@ -24,9 +24,17 @@ function Observable.subscribe(self, callback)
 
 	self._listeners[id] = callback
 
+	local unsubscribe = self._unsubscribe
 	return function()
-		self._listeners[id] = nil
+		unsubscribe(self, id)
 	end
+end
+
+--- Removes the listener by subscription id
+---@private
+---@param id integer
+function Observable._unsubscribe(self, id)
+	self._listeners[id] = nil
 end
 
 --- Notifies all active subscribers
