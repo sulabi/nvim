@@ -1,14 +1,18 @@
---[[
-Goal:
-	- To create an abstract class manager for plugins, lsp, mappings, options, more.
-	- Link with ui
-	- Hold entries and that's it
-]]
+---@alias ManagerAction "add"|"update"|"remove"|"clear"
+
+---@class ManagerEvent
+---@field action ManagerAction
+---field id? string
+---field old_value? any
+---field new_value? any
+
+
+local Observable = require("observable")
 
 ---@class Manager
 ---@field private _name string
 ---@field private _entries table
----@field private _listeners table
+---@field private _observable Observable 
 local Manager = {}
 Manager.__index = Manager
 
@@ -17,7 +21,7 @@ function Manager.new(name)
 	
 	self._name = name
 	self._entries = {}
-	self._listeners = {}
+	self._observable = Observable.new()
 
 	return self
 end
@@ -37,6 +41,12 @@ function Manager.add(self, id, value)
 	end
 
 	self._entries[id] = value
+
+	self:_notify({
+		action = "add",
+		id = id,
+		new_value = value
+	})
 
 	return true
 end
@@ -71,7 +81,16 @@ function Manager.update(self, id, value)
 		return false
 	end
 
+	local old_value = self._entries[id]
+
 	self._entries[id] = value
+
+	self:_notify({
+		action = "update",
+		id = id,
+		old_value = old_value,
+		new_value = value
+	})
 
 	return true
 end
@@ -86,7 +105,15 @@ function Manager.remove(self, id)
 		return false
 	end
 
+	local old_value = self._entries[id]
+
 	self._entries[id] = nil
+
+	self:_notify({
+		action = "remove",
+		id = id,
+		old_value = old_value
+	})
 
 	return true
 end
@@ -95,7 +122,17 @@ end
 --- Clears all the entries
 ---@return boolean cleared
 function Manager.clear(self)
+	if self:is_empty() then
+		return
+	end
+
+	local old_entries = self._entries
 	self._entries = {}
+
+	self:_notify({
+		action = "clear",
+		old_value = old_entries
+	})
 
 	return true
 end
@@ -181,6 +218,23 @@ function Manager.find(self, predicate)
 	end
 
 	return nil, nil
+end
+
+-- observable methods
+
+--- Subscribe to changes in the manger
+---@param callback fun(event: ManagerEvent)
+---@return function unsubscribe
+function Manager.subscribe(self, callback)
+	return self._observable:subscribe(callback)
+end
+
+
+--- Notifies subscribers of a state change
+---@private
+---@param event ManagerEvent
+function Manager._notify(self, event)
+	self._observable:emit(event)
 end
 
 return Manager
