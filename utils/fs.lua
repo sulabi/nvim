@@ -85,23 +85,21 @@ end
 ---@param path string
 ---@return string
 function Fs.dirname(path)
-    return vim.fs.dirname(path)
+	return vim.fs.dirname(path)
 end
 
 --- Returns the final component of a path
 ---@param path string
 ---@return string
 function Fs.basename(path)
-    return vim.fs.basename(path)
+	return vim.fs.basename(path)
 end
 
 --- Returns a normalised absolute path
 ---@param path string
 ---@return string
 function Fs.absolute(path)
-    return vim.fs.normalize(
-        vim.fn.fnamemodify(path, ":p")
-    )
+	return vim.fs.normalize(vim.fn.fnamemodify(path, ":p"))
 end
 
 return Fs

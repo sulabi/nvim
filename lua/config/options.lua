@@ -1,14 +1,13 @@
 return {
 
-    number = true,
-    relativenumber = true,
+	number = true,
+	relativenumber = true,
 
-    clipboard = "unnamedplus",
+	clipboard = "unnamedplus",
 
-
-    tabstop = 4,
-    softtabstop = 4,
-    shiftwidth = 4,
-    smartindent = true,
-    autoindent = true,
+	tabstop = 4,
+	softtabstop = 4,
+	shiftwidth = 4,
+	smartindent = true,
+	autoindent = true,
 }
