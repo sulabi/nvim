@@ -9,4 +9,6 @@ return {
 	shiftwidth = 4,
 	smartindent = true,
 	autoindent = true,
+
+	termguicolors = true,
 }
