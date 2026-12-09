@@ -28,6 +28,18 @@ local function open_files_cwd()
 	end
 end
 
+local function toggle_inlay_hints()
+	local buffer = vim.api.nvim_get_current_buf()
+
+	local enabled = vim.lsp.inlay_hint.is_enabled({
+		bufnr = buffer,
+	})
+
+	vim.lsp.inlay_hint.enable(not enabled, {
+		bufnr = buffer,
+	})
+end
+
 ---@type Keymap[]
 local keymaps = {
 	{
@@ -142,6 +154,12 @@ local keymaps = {
 		lhs = "<C-k>",
 		rhs = vim.lsp.buf.signature_help,
 		opts = { desc = "Signature help" },
+	},
+	{
+		mode = "n",
+		lhs = "<leader>ih",
+		rhs = toggle_inlay_hints,
+		opts = { desc = "Toggle LSP inlay hints" },
 	},
 
 	-- mini files
