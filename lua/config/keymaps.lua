@@ -196,6 +196,32 @@ local keymaps = {
 		rhs = "<cmd>Gitsigns blame_line<CR>",
 		opts = { desc = "Git blame line" },
 	},
+
+	-- vim tmux manager
+	{
+		mode = "n",
+		lhs = "<C-h>",
+		rhs = "<cmd>TmuxNavigateLeft<CR>",
+		opts = { desc = "Navigate left" },
+	},
+	{
+		mode = "n",
+		lhs = "<C-j>",
+		rhs = "<cmd>TmuxNavigateDown<CR>",
+		opts = { desc = "Navigate down" },
+	},
+	{
+		mode = "n",
+		lhs = "<C-k>",
+		rhs = "<cmd>TmuxNavigateUp<CR>",
+		opts = { desc = "Navigate up" },
+	},
+	{
+		mode = "n",
+		lhs = "<C-l>",
+		rhs = "<cmd>TmuxNavigateRight<CR>",
+		opts = { desc = "Navigate right" },
+	},
 }
 
 for index = 1, 9 do

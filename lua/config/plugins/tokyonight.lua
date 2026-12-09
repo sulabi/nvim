@@ -1,3 +1,10 @@
+local function on_highlights(hl, colors)
+	hl.WinSeparator = {
+		fg = colors.blue,
+		bg = colors.bg,
+	}
+end
+
 local function setup(_, opts)
 	require("tokyonight").setup(opts)
 	vim.cmd.colorscheme("tokyonight")
@@ -26,6 +33,8 @@ return {
 		plugins = {
 			auto = true,
 		},
+
+		on_highlights = on_highlights,
 	},
 
 	config = setup,

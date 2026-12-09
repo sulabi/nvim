@@ -11,4 +11,16 @@ return {
 	autoindent = true,
 
 	termguicolors = true,
+
+	laststatus = 3,
+
+	fillchars = {
+		vert = "|",
+		horiz = "-",
+		horizup = "+",
+		horizdown = "+",
+		vertleft = "+",
+		vertright = "+",
+		verthoriz = "+",
+	},
 }
