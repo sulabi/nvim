@@ -3,20 +3,20 @@ local Registry = require("core.registry")
 -- Test helpers
 
 local function reset()
-    Registry.clear()
+	Registry.clear()
 end
 
 local function create_entry()
-    return {
-        name = "Test",
-        description = "Test registry entry",
-        configured = function()
-            return { enabled = true }
-        end,
-        runtime = function()
-            return { active = true }
-        end,
-    }
+	return {
+		name = "Test",
+		description = "Test registry entry",
+		configured = function()
+			return { enabled = true }
+		end,
+		runtime = function()
+			return { active = true }
+		end,
+	}
 end
 
 -- Registration tests
@@ -76,10 +76,10 @@ assert(runtime.active == true)
 assert(Registry.inspect("test").active == true)
 
 Registry.register("configured_only", {
-    name = "Configured Only",
-    configured = function()
-        return { value = 42 }
-    end,
+	name = "Configured Only",
+	configured = function()
+		return { value = 42 }
+	end,
 })
 
 assert(Registry.inspect("configured_only").value == 42)
@@ -88,10 +88,10 @@ assert(#Registry.sources("configured_only") == 1)
 -- Runtime-only entry tests
 
 Registry.register("runtime_only", {
-    name = "Runtime Only",
-    runtime = function()
-        return { running = true }
-    end,
+	name = "Runtime Only",
+	runtime = function()
+		return { running = true }
+	end,
 })
 
 assert(Registry.inspect("runtime_only").running == true)
@@ -102,10 +102,10 @@ assert(#Registry.sources("runtime_only") == 1)
 local value = 1
 
 Registry.register("dynamic", {
-    name = "Dynamic",
-    runtime = function()
-        return { value = value }
-    end,
+	name = "Dynamic",
+	runtime = function()
+		return { value = value }
+	end,
 })
 
 assert(Registry.inspect("dynamic").value == 1)
@@ -117,7 +117,7 @@ assert(Registry.inspect("dynamic").value == 2)
 -- Invalid entry tests
 
 assert(not pcall(Registry.register, "invalid", {
-    name = "Invalid",
+	name = "Invalid",
 }))
 
 assert(not Registry.contains("invalid"))
@@ -126,17 +126,9 @@ assert(not Registry.contains("invalid"))
 
 assert(not pcall(Registry.inspect, "unknown"))
 
-assert(not pcall(
-    Registry.inspect,
-    "configured_only",
-    "runtime"
-))
+assert(not pcall(Registry.inspect, "configured_only", "runtime"))
 
-assert(not pcall(
-    Registry.inspect,
-    "runtime_only",
-    "configured"
-))
+assert(not pcall(Registry.inspect, "runtime_only", "configured"))
 
 -- Unregistration tests
 
@@ -152,7 +144,7 @@ reset()
 local events = {}
 
 local unsubscribe = Registry.subscribe(function(event)
-    events[#events + 1] = event
+	events[#events + 1] = event
 end)
 
 Registry.register("observable", create_entry())

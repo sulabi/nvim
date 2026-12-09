@@ -7,6 +7,9 @@ local DiagnosticsLoader = require("loaders.diagnostics")
 local LspManager = require("managers.lsp")
 local LspLoader = require("loaders.lsp")
 
+local PluginManager = require("managers.plugins")
+local PluginLoader = require("loaders.plugins")
+
 local UI = require("ui")
 
 ---@class Core
@@ -79,7 +82,7 @@ local function setup_registers()
 			local registers = {}
 			local names = '"0123456789abcdefghijklmnopqrstuvwxyz-+*'
 
-			for name in names:gmatch(".") do
+			for name in string.gmatch(names, ".") do
 				local info = vim.fn.getreginfo(name)
 
 				if info.regcontents and #info.regcontents > 0 then
@@ -92,6 +95,25 @@ local function setup_registers()
 	})
 end
 
+local function setup_plugins()
+	local manager = PluginManager.new()
+
+	PluginLoader.bootstrap()
+
+	PluginLoader.register(manager, require("config.plugins"))
+
+	PluginLoader.apply(manager)
+
+	Registry.register("plugins", {
+		name = "Plugins",
+		description = "Configured and installed plugins",
+		configured = function()
+			return PluginLoader.configured(manager)
+		end,
+		runtime = PluginLoader.runtime,
+	})
+end
+
 -- Lifecycle methods
 
 --- Initialises the framework
@@ -99,6 +121,7 @@ function Core.setup()
 	setup_options()
 	setup_keymaps()
 	setup_diagnostics()
+	setup_plugins()
 	setup_lsp()
 	setup_registers()
 
