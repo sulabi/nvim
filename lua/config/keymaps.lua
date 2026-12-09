@@ -4,6 +4,30 @@
 ---@field rhs string|function
 ---@field opts? vim.keymap.set.Opts
 
+local function open_files()
+	local files = require("mini.files")
+
+	if files.close() then
+		return
+	end
+
+	local path = vim.api.nvim_buf_get_name(0)
+
+	if path == "" or vim.bo.buftype ~= "" then
+		path = vim.uv.cwd()
+	end
+
+	files.open(path, true)
+end
+
+local function open_files_cwd()
+	local files = require("mini.files")
+
+	if not files.close() then
+		files.open(vim.uv.cwd(), true)
+	end
+end
+
 ---@type Keymap[]
 local keymaps = {
 	{
@@ -118,6 +142,59 @@ local keymaps = {
 		lhs = "<C-k>",
 		rhs = vim.lsp.buf.signature_help,
 		opts = { desc = "Signature help" },
+	},
+
+	-- mini files
+
+	{
+		mode = "n",
+		lhs = "<leader>n",
+		rhs = open_files,
+		opts = { desc = "Toggle file explorer" },
+	},
+	{
+		mode = "n",
+		lhs = "<leader>N",
+		rhs = open_files_cwd,
+		opts = { desc = "Toggle file explorer (cwd)" },
+	},
+
+	-- keymaps
+	{
+		mode = "n",
+		lhs = "]h",
+		rhs = "<cmd>Gitsigns next_hunk<CR>",
+		opts = { desc = "Next Git hunk" },
+	},
+	{
+		mode = "n",
+		lhs = "[h",
+		rhs = "<cmd>Gitsigns prev_hunk<CR>",
+		opts = { desc = "Previous Git hunk" },
+	},
+	{
+		mode = "n",
+		lhs = "<leader>gp",
+		rhs = "<cmd>Gitsigns preview_hunk<CR>",
+		opts = { desc = "Preview Git hunk" },
+	},
+	{
+		mode = "n",
+		lhs = "<leader>gs",
+		rhs = "<cmd>Gitsigns stage_hunk<CR>",
+		opts = { desc = "Stage Git hunk" },
+	},
+	{
+		mode = "n",
+		lhs = "<leader>gr",
+		rhs = "<cmd>Gitsigns reset_hunk<CR>",
+		opts = { desc = "Reset Git hunk" },
+	},
+	{
+		mode = "n",
+		lhs = "<leader>gb",
+		rhs = "<cmd>Gitsigns blame_line<CR>",
+		opts = { desc = "Git blame line" },
 	},
 }
 
