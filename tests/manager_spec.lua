@@ -48,7 +48,7 @@ assert(query:count() == 3)
 assert(#query:keys() == 3)
 
 -- filter
-local filtered = query:filter(function(id, value)
+local filtered = query:filter(function(_, value)
 	return value >= 20
 end)
 
@@ -57,7 +57,7 @@ assert(filtered.b == 20)
 assert(filtered.c == 30)
 
 -- find
-local value, id = query:find(function(id, value)
+local value, id = query:find(function(_, value)
 	return value == 20
 end)
 

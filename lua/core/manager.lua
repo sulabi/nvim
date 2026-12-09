@@ -2,9 +2,9 @@
 
 ---@class ManagerEvent
 ---@field action ManagerAction
----field id? string
----field old_value? any
----field new_value? any
+---@field id? string
+---@field old_value? any
+---@field new_value? any
 
 local Observable = require("core.observable")
 

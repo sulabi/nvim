@@ -29,6 +29,6 @@ for _, entry in ipairs(entries) do
 	end
 end
 
-print(string.format("\n%d passed, %d failed", passed, failed))
+print(string.format("\n%d passed, %d failed\n", passed, failed))
 
 os.exit(failed > 0 and 1 or 0)
