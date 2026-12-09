@@ -5,7 +5,7 @@ local Modules = {}
 
 --- Resolves a directory to a Lua module namespace
 ---@param directory string
----@return string
+---@return string, integer
 function Modules.resolve_namespace(directory)
 	directory = Fs.absolute(directory):gsub("/+$", "")
 
@@ -13,7 +13,7 @@ function Modules.resolve_namespace(directory)
 		local root = string.gsub(Fs.absolute(Fs.join(runtime, "lua")), "/+$", "")
 
 		if directory == root then
-			return ""
+			return "", 0
 		end
 
 		local prefix = root .. "/"
