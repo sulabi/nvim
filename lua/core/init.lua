@@ -6,6 +6,7 @@ local DiagnosticsLoader = require("loaders.diagnostics")
 local LspLoader = require("loaders.lsp")
 local PluginLoader = require("loaders.plugins")
 local MasonLoader = require("loaders.mason")
+local TreesitterLoader = require("loaders.treesitter")
 
 local LspManager = require("managers.lsp")
 local PluginManager = require("managers.plugins")
@@ -76,10 +77,7 @@ do
 		end
 
 		if created then
-			vim.notify(
-				"Generated LSP configuration: " .. server,
-				vim.log.levels.INFO
-			)
+			vim.notify("Generated LSP configuration: " .. server, vim.log.levels.INFO)
 		end
 	end
 
@@ -89,10 +87,7 @@ do
 		local ok, err = pcall(activate, server)
 
 		if not ok then
-			vim.notify(
-				"Failed to activate " .. server .. ":\n" .. tostring(err),
-				vim.log.levels.ERROR
-			)
+			vim.notify("Failed to activate " .. server .. ":\n" .. tostring(err), vim.log.levels.ERROR)
 		end
 	end
 
@@ -109,10 +104,28 @@ do
 		return LspLoader.configured(manager)
 	end
 
+	--- Observes changes to registered language servers
+	---@param event ManagerEvent
+	local function on_lsp_change(event)
+		if event.action == "add" or event.action == "update" then
+			if event.id then
+				TreesitterLoader.sync_server(event.id)
+			end
+		end
+	end
+
 	--- Initialises language server management
 	function setup_lsp()
 		LspLoader.register(manager, require("config.lsp"))
 		LspLoader.apply(manager)
+
+		-- Synchronise existing language servers
+		for _, server in ipairs(manager:keys()) do
+			TreesitterLoader.sync_server(server)
+		end
+
+		-- Observe dynamically registered language servers
+		manager:subscribe(on_lsp_change)
 
 		Registry.register("lsp", {
 			name = "Language Servers",
@@ -183,6 +196,17 @@ local function setup_mason()
 	})
 end
 
+local function setup_treesitter()
+	TreesitterLoader.apply(require("config.treesitter"))
+
+	Registry.register("treesitter", {
+		name = "Tree-sitter",
+		description = "Syntax parsers and highlighting",
+		configured = TreesitterLoader.configured,
+		runtime = TreesitterLoader.runtime,
+	})
+end
+
 -- Lifecycle methods
 
 --- Initialises the framework
@@ -192,8 +216,9 @@ function Core.setup()
 	setup_diagnostics()
 
 	setup_plugins()
-	setup_lsp()
+	setup_treesitter()
 	setup_mason()
+	setup_lsp()
 
 	setup_registers()
 
