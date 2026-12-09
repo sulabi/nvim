@@ -7,6 +7,8 @@ local DiagnosticsLoader = require("loaders.diagnostics")
 local LspManager = require("managers.lsp")
 local LspLoader = require("loaders.lsp")
 
+local UI = require("ui")
+
 ---@class Core
 local Core = {}
 
@@ -99,6 +101,8 @@ function Core.setup()
 	setup_diagnostics()
 	setup_lsp()
 	setup_registers()
+
+	UI.setup()
 end
 
 return Core
