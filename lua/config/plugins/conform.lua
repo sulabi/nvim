@@ -52,26 +52,28 @@ return {
 		formatters = {
 			prettierd = {
 				env = {
-					PRETTIERD_DEFAULT_CONFIG = vim.fs.joinpath(
-						vim.fn.stdpath("config"),
-						"prettierrc.json"
-					),
+					PRETTIERD_DEFAULT_CONFIG = vim.fs.joinpath(vim.fn.stdpath("config"), "prettierrc.json"),
 				},
 			},
 
 			prettier = {
 				append_args = {
 					"--use-tabs",
-					"--tab-width", "4",
+					"--tab-width",
+					"4",
 				},
 			},
 
 			stylua = {
 				append_args = {
-					"--indent-width", "4",
-					"--indent-type", "Tabs",
-					"--collapse-simple-statement", "Never",
-					"--quote-style", "AutoPreferDouble",
+					"--indent-width",
+					"4",
+					"--indent-type",
+					"Tabs",
+					"--collapse-simple-statement",
+					"Never",
+					"--quote-style",
+					"AutoPreferDouble",
 				},
 			},
 		},

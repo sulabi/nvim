@@ -116,6 +116,10 @@ do
 
 	--- Initialises language server management
 	function setup_lsp()
+		LspLoader.configure({
+			capabilities = require("cmp_nvim_lsp").default_capabilities(),
+		})
+
 		LspLoader.register(manager, require("config.lsp"))
 		LspLoader.apply(manager)
 

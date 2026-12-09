@@ -2,4 +2,4 @@ vim.g.mapleader = " "
 
 require("core").setup()
 
-local x = 123;
+local x = 123

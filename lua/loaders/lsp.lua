@@ -137,4 +137,10 @@ function LspLoader.activate(manager, name, config)
 	return true
 end
 
+--- Configures shared language server defaults
+---@param config vim.lsp.Config
+function LspLoader.configure(config)
+	vim.lsp.config("*", config)
+end
+
 return LspLoader

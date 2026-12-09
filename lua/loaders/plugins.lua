@@ -42,7 +42,24 @@ function PluginLoader.apply(manager)
 		specs[#specs + 1] = vim.deepcopy(config)
 	end
 
-	require("lazy").setup(specs)
+	require("lazy").setup(specs, {
+		install = {
+			missing = true,
+		},
+
+		ui = {
+			border = "rounded",
+		},
+
+		checker = {
+			enabled = false,
+		},
+
+		change_detection = {
+			enabled = true,
+			notify = false,
+		},
+	})
 end
 
 --- Returns configured plugins

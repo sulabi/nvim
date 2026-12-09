@@ -23,9 +23,9 @@ return {
 				mappings = {
 					n = {
 						q = "close",
-					}
-				}
-			}
+					},
+				},
+			},
 		},
 	},
 }
