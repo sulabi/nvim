@@ -1,3 +1,7 @@
+local Fs = require("utils.fs")
+
+local directory = Fs.join(vim.fn.stdpath("config"), "lua", "config", "lsp")
+
 ---@class LspLoader
 local LspLoader = {}
 
@@ -62,6 +66,75 @@ function LspLoader.runtime()
 	end
 
 	return clients
+end
+
+-- Configuration generation
+
+--- Returns the configuration path for a server
+---@param name string
+---@return string
+function LspLoader.get_config_path(name)
+	assert(name:match("^[%w_-]+$") and name ~= "init", "Invalid server name: " .. name)
+
+	return Fs.join(directory, name .. ".lua")
+end
+
+--- Checks whether a server configuration exists
+---@param name string
+---@return boolean
+function LspLoader.has_config(name)
+	return Fs.is_file(LspLoader.get_config_path(name))
+end
+
+--- Generates a missing server configuration
+---@param name string
+---@return boolean created
+function LspLoader.generate_config(name)
+	local path = LspLoader.get_config_path(name)
+
+	if Fs.exists(path) then
+		return false
+	end
+
+	vim.fn.mkdir(directory, "p")
+
+	local content = table.concat({
+		"--- Language server: " .. name,
+		"---@type vim.lsp.Config",
+		"return {",
+		"    settings = {},",
+		"}",
+		"",
+	}, "\n")
+
+	local file, err = vim.uv.fs_open(path, "wx", 420)
+
+	assert(file, err)
+
+	local written, write_err = vim.uv.fs_write(file, content, 0)
+
+	vim.uv.fs_close(file)
+
+	assert(written == #content, write_err or "Incomplete write")
+
+	return true
+end
+
+--- Registers and enables a language server dynamically
+---@param manager Manager
+---@param name string
+---@param config vim.lsp.Config
+---@return boolean activated
+function LspLoader.activate(manager, name, config)
+	if manager:contains(name) then
+		return false
+	end
+
+	LspLoader.enable(name, config)
+
+	assert(manager:add(name, config), "Failed to register language server: " .. name)
+
+	return true
 end
 
 return LspLoader

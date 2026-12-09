@@ -3,12 +3,12 @@ local Registry = require("core.registry")
 local OptionsLoader = require("loaders.options")
 local KeymapsLoader = require("loaders.keymaps")
 local DiagnosticsLoader = require("loaders.diagnostics")
+local LspLoader = require("loaders.lsp")
+local PluginLoader = require("loaders.plugins")
+local MasonLoader = require("loaders.mason")
 
 local LspManager = require("managers.lsp")
-local LspLoader = require("loaders.lsp")
-
 local PluginManager = require("managers.plugins")
-local PluginLoader = require("loaders.plugins")
 
 local UI = require("ui")
 
@@ -56,20 +56,81 @@ local function setup_diagnostics()
 	})
 end
 
-local function setup_lsp()
+local setup_lsp
+do
 	local manager = LspManager.new()
 
-	LspLoader.register(manager, require("config.lsp"))
-	LspLoader.apply(manager)
+	--- Activates an installed language server
+	---@param server string
+	local function activate(server)
+		local created = LspLoader.generate_config(server)
 
-	Registry.register("lsp", {
-		name = "Language Servers",
-		description = "Configured and active language servers",
-		configured = function()
-			return LspLoader.configured(manager)
-		end,
-		runtime = LspLoader.runtime,
-	})
+		if manager:contains(server) then
+			local config = manager:get(server)
+
+			LspLoader.enable(server, config)
+		else
+			local config = require("config.lsp." .. server)
+
+			LspLoader.activate(manager, server, config)
+		end
+
+		if created then
+			vim.notify(
+				"Generated LSP configuration: " .. server,
+				vim.log.levels.INFO
+			)
+		end
+	end
+
+	--- Safely activates an installed language server
+	---@param server string
+	local function safe_activate(server)
+		local ok, err = pcall(activate, server)
+
+		if not ok then
+			vim.notify(
+				"Failed to activate " .. server .. ":\n" .. tostring(err),
+				vim.log.levels.ERROR
+			)
+		end
+	end
+
+	--- Synchronises installed language servers
+	local function sync()
+		for _, server in ipairs(MasonLoader.installed_servers()) do
+			safe_activate(server)
+		end
+	end
+
+	--- Returns registered language server configurations
+	---@return table
+	local function configured()
+		return LspLoader.configured(manager)
+	end
+
+	--- Initialises language server management
+	function setup_lsp()
+		LspLoader.register(manager, require("config.lsp"))
+		LspLoader.apply(manager)
+
+		Registry.register("lsp", {
+			name = "Language Servers",
+			description = "Configured and active language servers",
+			configured = configured,
+			runtime = LspLoader.runtime,
+		})
+
+		MasonLoader.on_install(sync)
+
+		sync()
+
+		MasonLoader.refresh(sync)
+
+		vim.api.nvim_create_user_command("LspSync", sync, {
+			desc = "Synchronise Mason language servers",
+		})
+	end
 end
 
 -- Runtime registration methods
@@ -114,6 +175,14 @@ local function setup_plugins()
 	})
 end
 
+local function setup_mason()
+	Registry.register("mason", {
+		name = "Mason",
+		description = "Installed development tools",
+		runtime = MasonLoader.runtime,
+	})
+end
+
 -- Lifecycle methods
 
 --- Initialises the framework
@@ -121,8 +190,11 @@ function Core.setup()
 	setup_options()
 	setup_keymaps()
 	setup_diagnostics()
+
 	setup_plugins()
 	setup_lsp()
+	setup_mason()
+
 	setup_registers()
 
 	UI.setup()
